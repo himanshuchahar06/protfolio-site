@@ -32,18 +32,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     updateHUDTime();
 
-    // Mouse-interactive GPS Coordinates Noise drift
-    let targetLat = 28.6139;
-    let targetLng = 77.2090;
-    let currentLat = 28.6139;
-    let currentLng = 77.2090;
+    // Mouse-interactive GPS Coordinates Noise drift (Mathura, India)
+    let targetLat = 27.4924;
+    let targetLng = 77.6737;
+    let currentLat = 27.4924;
+    let currentLng = 77.6737;
 
     window.addEventListener('mousemove', (e) => {
         // Map viewport coordinate ratio to soft latitude/longitude shifts
         const dx = (e.clientX / window.innerWidth - 0.5);
         const dy = (e.clientY / window.innerHeight - 0.5);
-        targetLat = 28.6139 + (dy * 0.05);
-        targetLng = 77.2090 + (dx * 0.05);
+        targetLat = 27.4924 + (dy * 0.05);
+        targetLng = 77.6737 + (dx * 0.05);
     });
 
     function updateCoordinatesHUD() {
@@ -592,4 +592,47 @@ document.addEventListener('DOMContentLoaded', () => {
         ease: 'power3.out'
     });
     gsap.from('.app-navbar', { opacity: 0, y: -40, duration: 1, delay: 1.3, ease: 'power3.out' });
+
+    // --- Glassmorphic Resume Modal Controls ---
+    const resumeModal = document.getElementById('resume-modal');
+    const resumeOpenTriggers = [
+        document.getElementById('nav-btn-resume'),
+        document.getElementById('hero-btn-resume'),
+        document.getElementById('about-btn-resume')
+    ].filter(Boolean);
+    const resumeCloseBtn = document.getElementById('resume-close-btn');
+
+    function openResumeModal() {
+        if (!resumeModal) return;
+        resumeModal.classList.remove('hidden');
+        resumeModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const panel = resumeModal.querySelector('.resume-modal-panel');
+        if (panel && typeof gsap !== 'undefined') {
+            gsap.fromTo(panel,
+                { opacity: 0, y: 24, scale: 0.97 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'power3.out' }
+            );
+        }
+    }
+
+    function closeResumeModal() {
+        if (!resumeModal) return;
+        resumeModal.classList.add('hidden');
+        resumeModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    resumeOpenTriggers.forEach(btn => btn.addEventListener('click', openResumeModal));
+    if (resumeCloseBtn) resumeCloseBtn.addEventListener('click', closeResumeModal);
+    if (resumeModal) {
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+    }
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && resumeModal && !resumeModal.classList.contains('hidden')) {
+            closeResumeModal();
+        }
+    });
 });
