@@ -271,7 +271,7 @@ body {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.15rem;
 }
 
 .nav-link {
@@ -280,9 +280,10 @@ body {
     font-family: var(--font-heading);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: 0.15em;
-    padding: 6px 12px;
+    letter-spacing: 0.14em;
+    padding: 6px 10px;
     border-radius: 6px;
+    white-space: nowrap;
     transition: all 0.3s;
 }
 .nav-link:hover {
@@ -1465,12 +1466,18 @@ body {
 
 /* Hero Action Buttons Row */
 .hero-cta-row {
-    margin-top: 2.25rem;
+    margin-top: 3.75rem;
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 1rem;
+}
+
+.hero-scroll-prompt {
+    margin-top: 3.5rem;
 }
 
 .hero-secondary-btn {
@@ -1987,7 +1994,20 @@ body {
     gap: 0.35rem;
 }
 
-/* Navbar Responsive Polish */
+/* Navbar & HUD Responsive Polish */
+@media (max-width: 1560px) {
+    .hud-top-left,
+    .hud-top-right {
+        top: 5.5rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    #app-hud {
+        display: none;
+    }
+}
+
 @media (max-width: 960px) {
     .app-navbar {
         height: auto;
